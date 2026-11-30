@@ -1,0 +1,418 @@
+<!DOCTYPE html><html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><style rel="stylesheet" type="text/css">@charset "utf-8";
+
+:root { --bg: #07111f; --panel: #0d1b2e; --panel2: #10243a; --ink: #eff6ff; --muted: #a9b8ca; --cyan: #6fe7f5; --blue: #5c93ff; --line: rgba(205,229,255,.14); --good: #a4f4cd; --radius: 22px; }
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body { margin: 0px; background: radial-gradient(1000px 680px at 85% 5%,rgba(43,97,154,.24),transparent 60%),var(--bg); color: var(--ink); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.6; }
+
+a { color: inherit; }
+
+button, a { touch-action: manipulation; }
+
+.wrap { width: min(1160px, 100% - 40px); margin: auto; }
+
+.topline { background: rgb(13, 28, 44); border-bottom: 1px solid var(--line); font-size: 12px; color: rgb(199, 214, 232); }
+
+.topline .wrap { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0px; flex-wrap: wrap; }
+
+.nav { position: sticky; top: 0px; z-index: 20; background: rgba(7, 17, 31, 0.88); backdrop-filter: blur(18px); border-bottom: 1px solid var(--line); }
+
+.navinner { display: flex; align-items: center; justify-content: space-between; min-height: 78px; gap: 24px; }
+
+.brand { display: flex; align-items: center; gap: 11px; text-decoration: none; }
+
+.mark { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid rgba(111, 231, 245, 0.55); border-radius: 12px; color: var(--cyan); font-size: 21px; font-weight: 800; box-shadow: rgba(111, 231, 245, 0.1) 0px 0px 22px inset; }
+
+.brandtxt strong { display: block; font-size: 14px; letter-spacing: 0.17em; }
+
+.brandtxt span { display: block; font-size: 10px; color: var(--muted); letter-spacing: 0.2em; text-transform: uppercase; }
+
+.navlinks { display: flex; align-items: center; gap: 25px; }
+
+.navlinks a { text-decoration: none; font-size: 13px; color: rgb(212, 223, 236); }
+
+.navlinks a:hover { color: var(--cyan); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; border-radius: 12px; padding: 12px 17px; text-decoration: none; font-weight: 700; font-size: 13px; border: 1px solid transparent; transition: transform 0.2s, background 0.2s; cursor: pointer; }
+
+.btn:hover { transform: translateY(-2px); }
+
+.btn.primary { background: linear-gradient(115deg,var(--cyan),#9dcfff); color: rgb(7, 17, 31); }
+
+.btn.ghost { border-color: var(--line); background: rgba(255, 255, 255, 0.024); color: var(--ink); }
+
+.menu { display: none; background: none; color: var(--ink); border: 1px solid var(--line); padding: 9px 11px; border-radius: 10px; }
+
+.hero { padding: 86px 0px 75px; position: relative; overflow: hidden; }
+
+.hero::after { content: ""; position: absolute; width: 550px; height: 550px; right: -170px; top: 0px; border: 1px solid rgba(111, 231, 245, 0.12); border-radius: 50%; box-shadow: rgba(111, 231, 245, 0.024) 0px 0px 0px 60px, rgba(111, 231, 245, 0.02) 0px 0px 0px 120px; pointer-events: none; }
+
+.heroGrid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 65px; align-items: center; position: relative; z-index: 1; }
+
+.kicker { color: var(--cyan); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 800; }
+
+.hero h1 { font-size: clamp(43px, 6.6vw, 76px); line-height: 1.02; letter-spacing: -0.055em; margin: 20px 0px 22px; max-width: 690px; }
+
+.hero h1 em { font-style: normal; background-image: ; background-position-x: ; background-position-y: ; background-size: ; background-repeat: ; background-attachment: ; background-origin: ; background-color: ; background-clip: text; color: transparent; }
+
+.lede { font-size: 18px; color: rgb(186, 201, 219); max-width: 600px; }
+
+.actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+
+.proofnote { margin-top: 23px; font-size: 12px; color: rgb(143, 163, 185); }
+
+.visual { border: 1px solid rgba(153, 208, 255, 0.19); border-radius: 26px; background: linear-gradient(145deg, rgba(26, 56, 84, 0.9), rgba(8, 21, 37, 0.95)); padding: 20px; box-shadow: rgba(0, 0, 0, 0.28) 0px 28px 90px; position: relative; overflow: hidden; }
+
+.visual::before { content: ""; position: absolute; inset: 0px; background: linear-gradient(115deg, transparent, rgba(111, 231, 245, 0.06), transparent); pointer-events: none; }
+
+.visualTop { display: flex; justify-content: space-between; align-items: center; padding-bottom: 15px; border-bottom: 1px solid var(--line); font-size: 12px; color: rgb(207, 224, 242); }
+
+.dots { display: flex; gap: 5px; }
+
+.dots span { width: 6px; height: 6px; border-radius: 50%; background: rgb(71, 98, 126); }
+
+.status { display: inline-flex; align-items: center; gap: 6px; color: var(--good); font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; }
+
+.status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--good); box-shadow: 0 0 10px var(--good); }
+
+.flow { padding: 20px 0px 4px; display: grid; gap: 10px; }
+
+.flowcard { display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 12px; border: 1px solid var(--line); background: rgba(4, 14, 26, 0.42); border-radius: 14px; padding: 13px; }
+
+.flowicon { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; background: rgba(111, 231, 245, 0.1); color: var(--cyan); font-size: 15px; }
+
+.flowcard strong { display: block; font-size: 12px; }
+
+.flowcard span { font-size: 10px; color: var(--muted); }
+
+.pill { background: rgba(111, 231, 245, 0.08); padding: 5px 7px; border-radius: 100px; white-space: nowrap; font-size: 9px !important; color: var(--cyan) !important; }
+
+.flowline { text-align: center; color: rgb(98, 133, 164); font-size: 14px; line-height: 0.4; }
+
+.visualFoot { padding-top: 15px; margin-top: 15px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; color: var(--muted); font-size: 11px; }
+
+.section { padding: 76px 0px; border-top: 1px solid var(--line); }
+
+.sectionHead { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 31px; }
+
+.sectionHead h2 { font-size: clamp(31px, 4vw, 45px); letter-spacing: -0.04em; line-height: 1.08; margin: 9px 0px 0px; }
+
+.sectionHead p { max-width: 440px; color: var(--muted); font-size: 14px; margin: 0px; }
+
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+.service { border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(140deg, rgba(14, 32, 52, 0.9), rgba(9, 23, 39, 0.82)); padding: 25px; min-height: 235px; }
+
+.iconbox { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px; background: rgba(111, 231, 245, 0.1); color: var(--cyan); font-weight: 800; font-size: 18px; }
+
+.service h3 { font-size: 19px; letter-spacing: -0.02em; margin: 20px 0px 8px; }
+
+.service p { font-size: 13px; color: var(--muted); margin: 0px; }
+
+.service .tiny { display: block; color: rgb(213, 227, 241); font-size: 11px; margin-top: 15px; }
+
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+.step { border-top: 1px solid rgba(111, 231, 245, 0.4); padding: 18px 14px 0px 0px; }
+
+.step .n { color: var(--cyan); font-weight: 800; letter-spacing: 0.12em; font-size: 11px; }
+
+.step h3 { font-size: 17px; margin: 12px 0px 6px; }
+
+.step p { font-size: 12px; color: var(--muted); margin: 0px; }
+
+.projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+
+.project { border: 1px solid var(--line); border-radius: 22px; overflow: hidden; background: rgb(11, 27, 44); }
+
+.projectVisual { min-height: 200px; position: relative; padding: 25px; overflow: hidden; display: flex; align-items: end; background: radial-gradient(500px 250px at 70% 10%, rgba(111, 231, 245, 0.18), transparent 60%), linear-gradient(145deg, rgb(19, 45, 70), rgb(11, 24, 42)); }
+
+.projectVisual.fashion { background: radial-gradient(400px 280px at 70% 30%, rgba(196, 160, 125, 0.19), transparent 70%), linear-gradient(145deg, rgb(43, 40, 41), rgb(17, 28, 43)); }
+
+.window { width: 100%; border: 1px solid rgba(219, 235, 255, 0.22); background: rgba(4, 12, 22, 0.68); border-radius: 14px; padding: 14px; backdrop-filter: blur(12px); transform: translateY(8px); }
+
+.windowhead { display: flex; justify-content: space-between; gap: 10px; font-size: 10px; color: rgb(191, 206, 224); padding-bottom: 9px; border-bottom: 1px solid var(--line); }
+
+.windowtiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 10px; }
+
+.windowtiles span { height: 52px; background: linear-gradient(135deg, rgba(111, 231, 245, 0.22), rgba(92, 147, 255, 0.08)); border: 1px solid rgba(111, 231, 245, 0.16); border-radius: 7px; }
+
+.fashion .windowtiles span { background: linear-gradient(135deg, rgb(187, 162, 141), rgb(67, 59, 57)); border-color: rgb(173, 149, 128); }
+
+.projectBody { padding: 23px; }
+
+.tag { font-size: 10px; letter-spacing: 0.13em; text-transform: uppercase; color: var(--cyan); font-weight: 800; }
+
+.project h3 { font-size: 23px; margin: 7px 0px; }
+
+.project p { font-size: 13px; color: var(--muted); margin: 0px 0px 18px; }
+
+.projectLinks { display: flex; gap: 15px; flex-wrap: wrap; }
+
+.projectLinks a { color: rgb(217, 232, 247); text-decoration: none; border-bottom: 1px solid rgba(111, 231, 245, 0.45); font-size: 12px; padding-bottom: 3px; }
+
+.notice { border: 1px solid rgba(111, 231, 245, 0.25); border-radius: 16px; background: rgba(111, 231, 245, 0.043); padding: 20px 22px; color: rgb(194, 212, 232); font-size: 12px; margin-top: 18px; }
+
+.aboutGrid { display: grid; grid-template-columns: 0.75fr 1.25fr; gap: 40px; }
+
+.manifesto { font-size: clamp(28px, 4vw, 42px); line-height: 1.12; letter-spacing: -0.04em; margin: 0px; }
+
+.manifesto em { color: var(--cyan); font-style: normal; }
+
+.aboutText { color: var(--muted); font-size: 14px; }
+
+.aboutText strong { color: var(--ink); }
+
+.values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 22px; }
+
+.value { border: 1px solid var(--line); border-radius: 14px; padding: 15px; font-size: 12px; color: rgb(216, 229, 242); }
+
+.value strong { display: block; font-size: 13px; margin-bottom: 5px; color: var(--cyan); }
+
+.cta { padding: 65px 0px; }
+
+.ctaBox { border: 1px solid rgba(111, 231, 245, 0.3); background: radial-gradient(600px 350px at 90% 20%, rgba(92, 147, 255, 0.16), transparent 65%), linear-gradient(130deg, rgb(14, 36, 58), rgb(11, 24, 42)); border-radius: 26px; padding: clamp(28px, 5vw, 54px); display: flex; justify-content: space-between; align-items: center; gap: 35px; }
+
+.ctaBox h2 { font-size: clamp(32px, 4.5vw, 49px); letter-spacing: -0.045em; line-height: 1.04; margin: 10px 0px; }
+
+.ctaBox p { color: var(--muted); font-size: 14px; max-width: 580px; }
+
+.footer { border-top: 1px solid var(--line); padding: 27px 0px 36px; color: var(--muted); font-size: 12px; }
+
+.footerrow { display: flex; align-items: center; justify-content: space-between; gap: 25px; flex-wrap: wrap; }
+
+.footerlinks { display: flex; gap: 17px; flex-wrap: wrap; }
+
+.footerlinks a { color: rgb(216, 231, 245); text-decoration: none; }
+
+.smallprint { margin-top: 22px; color: rgb(114, 138, 162); font-size: 10px; }
+
+.mobilecta { display: none; }
+
+@media (max-width: 900px) {
+  .heroGrid { grid-template-columns: 1fr; gap: 42px; }
+  .visual { max-width: 650px; }
+  .grid3 { grid-template-columns: repeat(2, 1fr); }
+  .aboutGrid { grid-template-columns: 1fr; gap: 18px; }
+  .sectionHead { align-items: start; flex-direction: column; }
+  .navlinks { gap: 16px; }
+  .steps { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 650px) {
+  .wrap { width: min(100% - 28px, 1160px); }
+  .navinner { min-height: 68px; }
+  .menu { display: inline-flex; }
+  .navlinks { display: none; position: absolute; top: 68px; left: 0px; right: 0px; background: rgb(9, 23, 39); border-bottom: 1px solid var(--line); padding: 18px 20px; flex-direction: column; align-items: stretch; }
+  .navlinks.open { display: flex; }
+  .navlinks a { padding: 5px 0px; }
+  .nav .btn { display: none; }
+  .hero { padding: 57px 0px 55px; }
+  .hero h1 { font-size: 45px; }
+  .lede { font-size: 16px; }
+  .visual { padding: 13px; }
+  .flowcard { grid-template-columns: 34px 1fr; }
+  .pill { grid-column: 2; justify-self: start; }
+  .section { padding: 56px 0px; }
+  .grid3, .projects { grid-template-columns: 1fr; }
+  .service { min-height: 0px; }
+  .steps { grid-template-columns: 1fr 1fr; gap: 22px 14px; }
+  .projectVisual { min-height: 175px; }
+  .values { grid-template-columns: 1fr; }
+  .ctaBox { align-items: start; flex-direction: column; }
+  .footerrow { align-items: start; flex-direction: column; }
+  .topline .wrap { padding: 8px 0px; }
+  .mobilecta { display: inline-flex; position: fixed; z-index: 18; bottom: 12px; left: 12px; right: 12px; box-shadow: rgba(0, 0, 0, 0.533) 0px 8px 30px; }
+  .footer { padding-bottom: 84px; }
+}
+
+:root { --bg: #f5f3ee; --panel: #ffffff; --panel2: #ebe8df; --ink: #202621; --muted: #687169; --cyan: #365f52; --blue: #9b704c; --line: rgba(31,44,36,.13); --good: #47745b; --radius: 18px; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+
+body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.65; background: rgb(245, 243, 238) !important; color: rgb(32, 38, 33) !important; }
+
+.topline { background: rgb(235, 232, 223) !important; color: rgb(104, 113, 105) !important; border-bottom: 1px solid rgb(222, 219, 209) !important; }
+
+.nav { backdrop-filter: blur(18px); background: rgba(248, 247, 243, 0.94) !important; border-bottom: 1px solid rgba(31, 44, 36, 0.13) !important; }
+
+.brandtxt strong { color: rgb(32, 38, 33) !important; letter-spacing: 0.13em; }
+
+.brandtxt span { color: rgb(104, 113, 105) !important; letter-spacing: 0.13em; }
+
+.mark { background: rgba(54, 95, 82, 0.05); border: 1px solid rgb(54, 95, 82) !important; border-radius: 11px !important; color: rgb(54, 95, 82) !important; box-shadow: none !important; }
+
+.navlinks a { color: rgb(61, 73, 65) !important; }
+
+.navlinks a:hover, .projectLinks a:hover, .footerlinks a:hover { color: rgb(155, 112, 76) !important; }
+
+.kicker { color: rgb(66, 109, 95) !important; letter-spacing: 0.16em !important; }
+
+.hero { padding: 94px 0px 84px; background: radial-gradient(660px 450px at 95% 8%, rgba(72, 111, 94, 0.1), transparent 65%), rgb(245, 243, 238) !important; }
+
+.hero::after { border-color: rgba(54, 95, 82, 0.09) !important; box-shadow: rgba(54, 95, 82, 0.024) 0px 0px 0px 60px, rgba(54, 95, 82, 0.016) 0px 0px 0px 120px !important; }
+
+.hero h1 { color: rgb(32, 38, 33) !important; letter-spacing: -0.06em !important; }
+
+.hero h1 em { -webkit-text-fill-color: rgb(54, 95, 82); background: none !important; color: rgb(54, 95, 82) !important; }
+
+.lede { color: rgb(96, 106, 98) !important; }
+
+.proofnote { color: rgb(121, 129, 121) !important; }
+
+.btn { transition: transform 0.18s, background 0.18s, border-color 0.18s; border-radius: 10px !important; }
+
+.btn.primary { background: rgb(40, 74, 61) !important; color: rgb(255, 255, 255) !important; box-shadow: rgba(40, 74, 61, 0.13) 0px 8px 22px !important; }
+
+.btn.primary:hover { background: rgb(31, 61, 50) !important; }
+
+.btn.ghost { border-color: rgb(201, 206, 197) !important; background: transparent !important; color: rgb(40, 59, 49) !important; }
+
+.btn.ghost:hover { background: rgb(236, 238, 232) !important; border-color: rgb(174, 184, 173) !important; }
+
+.visual { border: 1px solid rgb(216, 221, 212) !important; border-radius: 20px !important; background: rgb(255, 255, 255) !important; padding: 22px !important; box-shadow: rgba(26, 39, 30, 0.09) 0px 22px 60px !important; }
+
+.visual::before { background: linear-gradient(115deg, transparent, rgba(54, 95, 82, 0.024), transparent) !important; }
+
+.visualTop { color: rgb(89, 101, 91) !important; border-bottom: 1px solid rgb(230, 232, 225) !important; }
+
+.dots span { background: rgb(192, 200, 190) !important; }
+
+.status { color: rgb(71, 116, 91) !important; }
+
+.flowcard { border: 1px solid rgb(226, 230, 223) !important; background: rgb(250, 251, 248) !important; border-radius: 12px !important; }
+
+.flowicon { background: rgb(233, 240, 233) !important; color: rgb(54, 95, 82) !important; }
+
+.flowline { color: rgb(130, 148, 137) !important; }
+
+.pill { background: rgb(237, 243, 237) !important; color: rgb(66, 109, 95) !important; }
+
+.visualFoot { border-top: 1px solid rgb(230, 232, 225) !important; color: rgb(120, 128, 120) !important; }
+
+.section { border-top: 1px solid rgb(227, 225, 216) !important; padding: 78px 0px !important; }
+
+.section:nth-of-type(2n) { background: rgb(251, 250, 247) !important; }
+
+.sectionHead h2 { color: rgb(32, 38, 33) !important; letter-spacing: -0.045em !important; }
+
+.sectionHead p { color: rgb(104, 113, 105) !important; }
+
+.service { transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; border: 1px solid rgb(224, 226, 219) !important; border-radius: 18px !important; background: rgb(255, 255, 255) !important; box-shadow: rgba(27, 39, 31, 0.024) 0px 8px 24px !important; min-height: 220px !important; }
+
+.service:hover { transform: translateY(-3px); box-shadow: rgba(27, 39, 31, 0.07) 0px 16px 30px !important; border-color: rgb(199, 210, 200) !important; }
+
+.iconbox { background: rgb(237, 242, 236) !important; color: rgb(54, 95, 82) !important; border-radius: 12px !important; }
+
+.service h3 { color: rgb(32, 38, 33) !important; }
+
+.service p { color: rgb(104, 113, 105) !important; }
+
+.service .tiny { color: rgb(83, 98, 89) !important; }
+
+.step { border-top: 1px solid rgb(138, 160, 147) !important; }
+
+.step .n { color: rgb(66, 109, 95) !important; }
+
+.step h3 { color: rgb(32, 38, 33) !important; }
+
+.step p { color: rgb(104, 113, 105) !important; }
+
+.project { border: 1px solid rgb(224, 226, 219) !important; border-radius: 18px !important; background: rgb(255, 255, 255) !important; box-shadow: rgba(27, 39, 31, 0.035) 0px 9px 28px !important; }
+
+.projectVisual { background: radial-gradient(420px 210px at 75% 5%, rgba(94, 137, 111, 0.17), transparent 65%), linear-gradient(145deg, rgb(233, 238, 231), rgb(219, 228, 218)) !important; }
+
+.projectVisual.fashion { background: radial-gradient(400px 260px at 70% 25%, rgba(177, 135, 98, 0.19), transparent 72%), linear-gradient(145deg, rgb(238, 230, 220), rgb(225, 213, 200)) !important; }
+
+.window { border: 1px solid rgba(43, 65, 51, 0.16) !important; background: rgba(255, 255, 255, 0.78) !important; box-shadow: rgba(35, 50, 39, 0.07) 0px 10px 25px !important; }
+
+.windowhead { color: rgb(89, 102, 92) !important; border-bottom: 1px solid rgb(226, 229, 221) !important; }
+
+.windowtiles span { background: linear-gradient(135deg, rgb(199, 216, 200), rgb(237, 242, 233)) !important; border: 1px solid rgb(212, 223, 211) !important; }
+
+.fashion .windowtiles span { background: linear-gradient(135deg, rgb(205, 184, 161), rgb(236, 225, 213)) !important; border-color: rgb(215, 199, 181) !important; }
+
+.projectBody { background: rgb(255, 255, 255) !important; }
+
+.tag { color: rgb(66, 109, 95) !important; }
+
+.project h3 { color: rgb(32, 38, 33) !important; }
+
+.project p { color: rgb(104, 113, 105) !important; }
+
+.projectLinks a { color: rgb(54, 95, 82) !important; border-bottom: 1px solid rgba(54, 95, 82, 0.38) !important; }
+
+.notice { border: 1px solid rgb(215, 225, 213) !important; border-radius: 14px !important; background: rgb(237, 242, 235) !important; color: rgb(78, 94, 82) !important; }
+
+.notice strong { color: rgb(41, 59, 48) !important; }
+
+.manifesto { color: rgb(32, 38, 33) !important; }
+
+.manifesto em { color: rgb(66, 109, 95) !important; }
+
+.aboutText { color: rgb(104, 113, 105) !important; }
+
+.aboutText strong { color: rgb(32, 38, 33) !important; }
+
+.value { border: 1px solid rgb(224, 226, 219) !important; border-radius: 12px !important; background: rgb(255, 255, 255) !important; color: rgb(89, 100, 91) !important; }
+
+.value strong { color: rgb(54, 95, 82) !important; }
+
+.cta { background: rgb(245, 243, 238) !important; }
+
+.ctaBox { border: 1px solid rgb(219, 225, 216) !important; border-radius: 22px !important; background: radial-gradient(500px 300px at 92% 15%, rgba(88, 131, 101, 0.09), transparent 68%), rgb(235, 236, 229) !important; box-shadow: rgba(27, 39, 31, 0.043) 0px 18px 44px !important; }
+
+.ctaBox h2 { color: rgb(32, 38, 33) !important; }
+
+.ctaBox p { color: rgb(93, 104, 95) !important; }
+
+.ctaBox a:not(.btn) { color: rgb(54, 95, 82) !important; }
+
+.footer { border-top: 1px solid rgb(224, 226, 219) !important; background: rgb(239, 238, 232) !important; color: rgb(104, 113, 105) !important; }
+
+.footerlinks a { color: rgb(76, 90, 80) !important; }
+
+.smallprint { color: rgb(124, 132, 123) !important; }
+
+.menu { color: rgb(38, 59, 48) !important; border-color: rgb(201, 206, 197) !important; }
+
+.mobilecta { background: rgb(40, 74, 61) !important; color: rgb(255, 255, 255) !important; box-shadow: rgba(40, 74, 61, 0.17) 0px 8px 20px !important; }
+
+::selection { background: rgb(212, 226, 212); color: rgb(32, 38, 33); }
+
+@media (max-width: 700px) {
+  .hero { padding: 64px 0px 55px !important; }
+  .visual { padding: 16px !important; }
+  .section { padding: 57px 0px !important; }
+  .section:nth-of-type(2n) { background: rgb(251, 250, 247) !important; }
+}</style>
+
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=4dbecd62-8e31-4505-89b8-f20fb78b1d76
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. --><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f3ee">
+<title>Kavrix Digital — Websites, AI Assistants &amp; Automation</title>
+<meta name="description" content="Kavrix Digital builds premium business websites, e-commerce storefronts, AI assistants and practical workflow automation for businesses in Pakistan and worldwide.">
+<meta property="og:title" content="Kavrix Digital — Build Smarter. Automate Better.">
+<meta property="og:description" content="Websites, e-commerce, AI assistants and business automation, built around your real workflow.">
+
+</head>
+<body>
+<div class="topline"><div class="wrap"><span>Remote-first · Karachi, Pakistan · Worldwide projects</span><span>Websites · AI Assistants · Workflow Automation</span></div></div>
+<nav class="nav"><div class="wrap navinner"><a class="brand" href="https://kavrixdigital.netlify.app/#top" aria-label="Kavrix Digital homepage"><span class="mark">K</span><span class="brandtxt"><strong>KAVRIX DIGITAL</strong><span>Build Smarter. Automate Better.</span></span></a><button class="menu" id="menu" aria-expanded="false" aria-controls="navlinks">Menu ☰</button><div class="navlinks" id="navlinks"><a href="https://kavrixdigital.netlify.app/#services">Services</a><a href="https://kavrixdigital.netlify.app/#work">Selected Work</a><a href="https://kavrixdigital.netlify.app/#process">Process</a><a href="https://kavrixdigital.netlify.app/#about">About</a><a href="https://kavrixdigital.netlify.app/#contact">Contact</a></div><a class="btn primary" href="https://wa.me/923373946285?text=Hi%20Kavrix%20Digital%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">Discuss a project ↗</a></div></nav>
+<main id="top">
+<section class="hero"><div class="wrap heroGrid"><div><div class="kicker">Practical digital systems for growing businesses</div><h1>Better websites.<br><em>Smarter workflows.</em><br>Less busywork.</h1><p class="lede">Kavrix Digital builds premium business websites, e-commerce experiences and AI-assisted workflows that help teams handle enquiries, organize leads and serve customers more consistently.</p><div class="actions"><a class="btn primary" href="https://wa.me/923373946285?text=Hi%20Kavrix%20Digital%2C%20I%27d%20like%20a%20tailored%20demo%20for%20my%20business." target="_blank" rel="noopener">Request a tailored demo ↗</a><a class="btn ghost" href="https://kavrixdigital.netlify.app/#work">Explore demo projects ↓</a></div><p class="proofnote">Built around your actual workflow. No inflated metrics or made-up client results.</p></div><div class="visual" aria-label="Illustration of an enquiry moving through an AI-assisted workflow"><div class="visualTop"><span>ENQUIRY WORKFLOW / CONCEPT</span><div class="dots"><span></span><span></span><span></span></div></div><div style="padding:18px 0 3px;display:flex;align-items:center;justify-content:space-between"><strong style="font-size:18px">From message to next step</strong><span class="status">Human-approved</span></div><div class="flow"><div class="flowcard"><div class="flowicon">01</div><div><strong>Customer enquiry</strong><span>Website · WhatsApp · Email</span></div><span class="pill">INCOMING</span></div><div class="flowline">↓</div><div class="flowcard"><div class="flowicon">✳</div><div><strong>AI-assisted response</strong><span>Approved FAQs &amp; context</span></div><span class="pill">ASSIST</span></div><div class="flowline">↓</div><div class="flowcard"><div class="flowicon">↗</div><div><strong>Lead routed to the team</strong><span>Structured notes · next action</span></div><span class="pill">ROUTE</span></div></div><div class="visualFoot"><span>Illustrative workflow</span><span>No live integrations in this graphic</span></div></div></div></section>
+<section class="section" id="services"><div class="wrap"><div class="sectionHead"><div><div class="kicker">What we build</div><h2>Digital work that solves a real job.</h2></div><p>Start with the bottleneck in your business. We scope the website, automation or AI assistant around the problem—not around a list of trendy tools.</p></div><div class="grid3"><article class="service"><div class="iconbox">↗</div><h3>Business Websites</h3><p>Premium, responsive websites with clear messaging, useful contact paths and a structure built around your customers.</p><span class="tiny">Good for: local services, professional firms, growing brands</span></article><article class="service"><div class="iconbox">▦</div><h3>E-commerce Stores</h3><p>Product-focused storefronts, helpful product discovery, mobile shopping flows and clearer customer support.</p><span class="tiny">Good for: fashion, accessories, retail and DTC concepts</span></article><article class="service"><div class="iconbox">✳</div><h3>AI Customer Assistants</h3><p>Assistants grounded in approved FAQs, with clear fallbacks when a question needs a human answer.</p><span class="tiny">Good for: repetitive service, product and availability questions</span></article><article class="service"><div class="iconbox">⇄</div><h3>Workflow Automation</h3><p>Connect steps such as lead intake, follow-up reminders, status updates and internal notifications using tools like n8n.</p><span class="tiny">External actions only after testing and client approval</span></article><article class="service"><div class="iconbox">◎</div><h3>Lead &amp; CRM Systems</h3><p>Capture enquiries in a usable format, assign the next action and reduce leads getting lost between inboxes.</p><span class="tiny">Integrations depend on access to your chosen tools</span></article><article class="service"><div class="iconbox">⌁</div><h3>SEO &amp; Ongoing Care</h3><p>Technical SEO foundations, content structure, small site improvements and maintenance scoped to your platform.</p><span class="tiny">No guaranteed ranking or revenue promises</span></article></div></div></section>
+<section class="section" id="work"><div class="wrap"><div class="sectionHead"><div><div class="kicker">Selected public demos</div><h2>Try the experience, not just a screenshot.</h2></div><p>These links include concept projects so prospects can interact with the design. Fictional brands and sample information are labelled; they are not presented as client outcomes.</p></div><div class="projects"><article class="project"><div class="projectVisual"><div class="window"><div class="windowhead"><span>LUMA AESTHETICS / RECEPTIONIST</span><span>CONCEPT DEMO</span></div><div class="windowtiles"><span></span><span></span><span></span></div></div></div><div class="projectBody"><span class="tag">AI · Healthcare enquiry flow</span><h3>AI Receptionist Concept</h3><p>A real AI chat experience using a fictional clinic knowledge base. It avoids making up prices, giving medical advice or confirming real bookings. No patient data is collected.</p><div class="projectLinks"><a href="https://luma-ai-receptionist.lovable.app/" target="_blank" rel="noopener">Try the AI demo ↗</a></div></div></article><article class="project"><div class="projectVisual fashion"><div class="window"><div class="windowhead"><span>SEREIN / MODESTWEAR</span><span>STORE CONCEPT</span></div><div class="windowtiles"><span></span><span></span><span></span></div></div></div><div class="projectBody"><span class="tag">E-commerce · Fashion retail</span><h3>Modestwear Store Concept</h3><p>A fictional fashion storefront with product filters, product details, size selection and a sample cart. No real stock, orders or payments are processed.</p><div class="projectLinks"><a href="https://serein-modestwear.lovable.app/" target="_blank" rel="noopener">Explore the store ↗</a></div></div></article></div><div class="notice"><strong>What a demo means:</strong> a concept demonstrates a possible experience. Production deployment, WhatsApp connection, CRM/calendar integrations, data handling, recurring costs and support are scoped separately with the client.</div></div></section>
+<section class="section" id="process"><div class="wrap"><div class="sectionHead"><div><div class="kicker">How we work</div><h2>Small scope. Clear proof. Then build.</h2></div><p>AI and automation are only useful when the underlying process is understood and the result can be checked.</p></div><div class="steps"><div class="step"><span class="n">STEP 01</span><h3>Understand</h3><p>Identify the repeated task, customer journey, tools and constraints before suggesting a solution.</p></div><div class="step"><span class="n">STEP 02</span><h3>Show a concept</h3><p>Use a focused demo to make the idea tangible. Demo data stays separate from real business data.</p></div><div class="step"><span class="n">STEP 03</span><h3>Build &amp; verify</h3><p>Use approved information, test edge cases and confirm how human review and failures are handled.</p></div><div class="step"><span class="n">STEP 04</span><h3>Launch responsibly</h3><p>Connect only the agreed channels, document ownership and costs, then monitor and improve.</p></div></div></div></section>
+<section class="section" id="about"><div class="wrap aboutGrid"><div><div class="kicker">About Kavrix Digital</div><p class="manifesto">Build useful systems. <em>Verify what matters.</em></p></div><div class="aboutText"><p><strong>Kavrix Digital</strong> is a Karachi-based, remote-first digital studio focused on websites, e-commerce and AI-assisted business workflows for Pakistan and international markets.</p><p>Our approach is practical: start from verified business information, make the customer journey easy to understand, test before launch, and keep a human responsible for consequential decisions. We do not promise guaranteed growth, rankings or fully autonomous business outcomes.</p><div class="values"><div class="value"><strong>Clarity</strong>Honest scope, clear handoffs and transparent limits.</div><div class="value"><strong>Verification</strong>Test the workflow and check the actual output.</div><div class="value"><strong>Ownership</strong>Agree on accounts, costs and access before deployment.</div></div></div></div></section>
+<section class="cta" id="contact"><div class="wrap"><div class="ctaBox"><div><div class="kicker">Start with one business problem</div><h2>Let’s make the next step easier.</h2><p>Tell us what customers repeatedly ask, where leads get stuck, or what your website needs to do better. We’ll suggest a focused scope and can show a relevant concept demo before implementation.</p><p style="font-size:12px">Email: <a href="mailto:kavrixdigital@gmail.com">kavrixdigital@gmail.com</a> · Remote: Pakistan / Worldwide</p></div><div style="display:flex;gap:12px;flex-direction:column;min-width:205px"><a class="btn primary" href="https://wa.me/923373946285?text=Hi%20Kavrix%20Digital%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">WhatsApp Kavrix ↗</a><a class="btn ghost" href="mailto:kavrixdigital@gmail.com?subject=Kavrix%20Digital%20project%20enquiry">Send an email ↗</a><a class="btn ghost" href="https://www.linkedin.com/in/kavrix-digital-9775" target="_blank" rel="noopener">LinkedIn ↗</a></div></div></div></section>
+</main>
+<footer class="footer"><div class="wrap"><div class="footerrow"><a class="brand" href="https://kavrixdigital.netlify.app/#top"><span class="mark">K</span><span class="brandtxt"><strong>KAVRIX DIGITAL</strong><span>Build Smarter. Automate Better.</span></span></a><div class="footerlinks"><a href="https://www.instagram.com/kavrix_digital/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/in/kavrix-digital-9775" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.tiktok.com/@kavrixdigital2026" target="_blank" rel="noopener">TikTok</a><a href="mailto:kavrixdigital@gmail.com">Email</a></div><span>© <span id="year">2026</span> Kavrix Digital</span></div><p class="smallprint">Concept projects are labelled as demos. Results depend on project scope and implementation. Third-party AI, messaging, hosting and integration services may carry separate usage fees. A connected system is only described as live after it has been tested and approved.</p></div></footer>
+<a class="btn primary mobilecta" href="https://wa.me/923373946285?text=Hi%20Kavrix%20Digital%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">Discuss a project on WhatsApp ↗</a>
+<script>document.getElementById('year').textContent=new Date().getFullYear();const menu=document.getElementById('menu'),nav=document.getElementById('navlinks');menu.addEventListener('click',()=>{const opened=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(opened));});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}));</script>
+
+</body></html>
